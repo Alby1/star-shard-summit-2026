@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://breakable_voronoi_wall.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.48, 0.58, 0.69, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frame"]
+albedo_color = Color(0.83, 0.58, 0.19, 1)
+metallic = 0.85
+roughness = 0.22
+
+[node name="BreakableVoronoiWall" type="Node3D"]
+script = ExtResource("1_script")
+wall_material = SubResource("StandardMaterial3D_wall")
+frame_material = SubResource("StandardMaterial3D_frame")
