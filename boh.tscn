@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ctjs7wycbv5ac"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ja1aj"]
+size = Vector3(9.797852, 0.099609375, 8.863525)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yrg84"]
+points = PackedVector3Array(4.9766603, 0.18348098, 4.510637, -4.9766603, -0.12756032, -4.50956, -4.9766603, 0.18348098, -4.50956, 4.9766603, -0.12756032, -4.50956, -4.9766603, -0.12756032, 4.510637, -4.9766603, 0.18348098, 4.510637, 4.9766603, 0.18348098, -4.50956, 4.9766603, -0.12756032, 4.510637)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ja1aj"]
+bounce = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_yrg84"]
+size = Vector3(1, 0.5761719, 0.5566406)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ja1aj"]
+points = PackedVector3Array(-0.4939239, -0.2879355, -0.2783, 0.49578106, 0.28423768, 0.2783, 0.49420848, -0.2881, 0.27741557, -0.49578106, 0.28423768, 0.2783, 0.4939239, 0.28316402, -0.2783, -0.49420848, -0.2881, 0.27741557, 0.4939239, -0.2879355, -0.2783, -0.4939239, 0.28316402, -0.2783)
+
+[node name="Node3D" type="Node3D" unique_id=283104752]
+
+[node name="Pavimento" type="StaticBody3D" parent="." unique_id=169287395]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pavimento" unique_id=229171196]
+mesh = SubResource("BoxMesh_ja1aj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pavimento" unique_id=530344334]
+shape = SubResource("ConvexPolygonShape3D_yrg84")
+
+[node name="Oggetto che cade" type="RigidBody3D" parent="." unique_id=770689962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33325434, 2.339418, 0.5669179)
+physics_material_override = SubResource("PhysicsMaterial_ja1aj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Oggetto che cade" unique_id=813712133]
+mesh = SubResource("BoxMesh_yrg84")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Oggetto che cade" unique_id=62453553]
+shape = SubResource("ConvexPolygonShape3D_ja1aj")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=125328548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33325434, 2.339418, 1.879518)
+area_size = Vector2(10.414508, 9.214145)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=321420603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5706415, 3.2024403)
