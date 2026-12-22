@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://vdmh1foabtwm"]
+
+[ext_resource type="PackedScene" path="res://mirror.tscn" id="1_mirror"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="2_player"]
+[ext_resource type="Texture2D" path="res://sunflowers_puresky_4k.exr" id="3_sky_texture"]
+[ext_resource type="Texture2D" path="res://Seamless+long+green+grass+ground+texture.jpg" id="4_ground_texture"]
+
+[sub_resource type="PanoramaSkyMaterial" id="SkyMaterial_world"]
+panorama = ExtResource("3_sky_texture")
+
+[sub_resource type="Sky" id="Sky_world"]
+sky_material = SubResource("SkyMaterial_world")
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 2
+sky = SubResource("Sky_world")
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.62, 0.72, 1)
+ambient_light_energy = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_texture = ExtResource("4_ground_texture")
+uv1_scale = Vector3(40, 40, 1)
+texture_repeat = 1
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="Mesh_ground"]
+material = SubResource("Material_ground")
+size = Vector3(200, 0.2, 200)
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(200, 0.2, 200)
+
+[node name="Main" type="Node3D" unique_id=2077495773]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1733007695]
+environment = SubResource("Environment_world")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1706179183]
+transform = Transform3D(0.8191522, 0.439385, -0.36868754, 0, 0.64278734, 0.7660447, 0.5735762, -0.62750715, 0.52654064, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1696013067]
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground" unique_id=1869208647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("Mesh_ground")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground" unique_id=911266966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("Shape_ground")
+
+[node name="Player" parent="." unique_id=1082914783 instance=ExtResource("2_player")]
+
+[node name="Mirror" parent="." unique_id=1340511946 instance=ExtResource("1_mirror")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+source_camera_path = NodePath("../Player/CameraPivot/Camera3D")
+mirror_width = 5.0
+mirror_height = 2.5

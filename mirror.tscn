@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://planar_mirror.gd" id="1_mirror"]
+
+[sub_resource type="QuadMesh" id="Mesh_mirror"]
+resource_local_to_scene = true
+size = Vector2(0.9, 1.8)
+
+[sub_resource type="BoxMesh" id="Mesh_frame"]
+resource_local_to_scene = true
+size = Vector3(0.08, 1.96, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_frame_horizontal"]
+resource_local_to_scene = true
+size = Vector3(1.04, 0.08, 0.12)
+
+[sub_resource type="BoxShape3D" id="Shape_mirror"]
+resource_local_to_scene = true
+size = Vector3(1.04, 1.96, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Material_frame"]
+albedo_color = Color(0.08, 0.1, 0.12, 1)
+metallic = 0.35
+roughness = 0.3
+
+[node name="Mirror" type="Node3D"]
+script = ExtResource("1_mirror")
+mirror_width = 0.9
+mirror_height = 1.8
+
+[node name="ReflectionViewport" type="SubViewport" parent="."]
+size = Vector2i(512, 1024)
+render_target_update_mode = 4
+
+[node name="ReflectionCamera" type="Camera3D" parent="ReflectionViewport"]
+cull_mask = 1
+fov = 75.0
+
+[node name="MirrorSurface" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.98, 0)
+mesh = SubResource("Mesh_mirror")
+
+[node name="MirrorFrameLeft" type="MeshInstance3D" parent="."]
+layers = 2
+position = Vector3(-0.48, 0.98, 0)
+mesh = SubResource("Mesh_frame")
+surface_material_override/0 = SubResource("Material_frame")
+
+[node name="MirrorFrameRight" type="MeshInstance3D" parent="."]
+layers = 2
+position = Vector3(0.48, 0.98, 0)
+mesh = SubResource("Mesh_frame")
+surface_material_override/0 = SubResource("Material_frame")
+
+[node name="MirrorFrameTop" type="MeshInstance3D" parent="."]
+layers = 2
+position = Vector3(0, 1.92, 0)
+mesh = SubResource("Mesh_frame_horizontal")
+surface_material_override/0 = SubResource("Material_frame")
+
+[node name="MirrorFrameBottom" type="MeshInstance3D" parent="."]
+layers = 2
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("Mesh_frame_horizontal")
+surface_material_override/0 = SubResource("Material_frame")
+
+[node name="MirrorBody" type="StaticBody3D" parent="."]
+
+[node name="MirrorCollision" type="CollisionShape3D" parent="MirrorBody"]
+position = Vector3(0, 0.98, 0)
+shape = SubResource("Shape_mirror")
